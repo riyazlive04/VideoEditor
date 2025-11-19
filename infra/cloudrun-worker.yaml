@@ -1,0 +1,40 @@
+apiVersion: run.googleapis.com/v1
+kind: Job
+metadata:
+  name: podcast-editor-worker
+  labels:
+    cloud.googleapis.com/location: us-central1
+spec:
+  template:
+    spec:
+      taskCount: 1
+      template:
+        spec:
+          maxRetries: 1
+          timeoutSeconds: 3600
+          serviceAccountName: podcast-editor@PROJECT_ID.iam.gserviceaccount.com
+          containers:
+          - image: gcr.io/PROJECT_ID/podcast-editor-worker:latest
+            args:
+            - "--job-id=$(JOB_ID)"
+            env:
+            - name: GCS_BUCKET_NAME
+              value: "BUCKET_NAME"
+            - name: ANTHROPIC_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: anthropic-api-key
+                  key: key
+            - name: WHISPER_MODEL
+              value: "base"
+            - name: MAX_RETRIES
+              value: "2"
+            - name: JOB_ID
+              value: "placeholder"
+            resources:
+              limits:
+                cpu: '4'
+                memory: 16Gi
+              requests:
+                cpu: '2'
+                memory: 8Gi

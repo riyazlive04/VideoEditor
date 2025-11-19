@@ -1,0 +1,27 @@
+# Core dependencies
+google-cloud-storage==2.14.0
+python-dotenv==1.0.0
+requests==2.31.0
+
+# Video and audio processing
+ffmpeg-python==0.2.0
+opencv-python==4.9.0.80
+opencv-contrib-python==4.9.0.80
+mediapipe==0.10.8
+numpy==1.24.3
+Pillow==10.2.0
+
+# Audio transcription
+openai-whisper==20231117
+torch==2.1.2
+torchaudio==2.1.2
+
+# Advanced transcription with diarization (optional, may need additional setup)
+# whisperx==3.1.1
+
+# NLP and AI
+anthropic==0.18.1
+
+# Utilities
+tqdm==4.66.1
+pydub==0.25.1

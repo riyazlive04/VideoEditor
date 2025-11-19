@@ -1,0 +1,61 @@
+version: '3.8'
+
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    ports:
+      - "3001:3001"
+    environment:
+      - PORT=3001
+      - GCS_BUCKET_NAME=${GCS_BUCKET_NAME}
+      - GOOGLE_APPLICATION_CREDENTIALS=/app/service-account-key.json
+      - WORKER_ENDPOINT=http://worker:8080/process
+      - NODE_ENV=development
+    volumes:
+      - ./service-account-key.json:/app/service-account-key.json:ro
+      - ./backend:/app
+      - /app/node_modules
+    depends_on:
+      - worker
+
+  worker:
+    build:
+      context: ./worker
+      dockerfile: Dockerfile
+    ports:
+      - "8080:8080"
+    environment:
+      - GCS_BUCKET_NAME=${GCS_BUCKET_NAME}
+      - GOOGLE_APPLICATION_CREDENTIALS=/app/service-account-key.json
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY}
+      - WHISPER_MODEL=base
+      - MAX_RETRIES=2
+    volumes:
+      - ./service-account-key.json:/app/service-account-key.json:ro
+      - ./worker:/app
+      - worker-cache:/root/.cache
+    deploy:
+      resources:
+        limits:
+          cpus: '2'
+          memory: 8G
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    environment:
+      - NEXT_PUBLIC_API_URL=http://localhost:3001
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+      - /app/.next
+    depends_on:
+      - backend
+
+volumes:
+  worker-cache:
