@@ -1,0 +1,127 @@
+{
+  "business": {
+    "name": "Automatic Podcast Video Editor",
+    "description": "AI-powered podcast video editing service",
+    "features": [
+      "Automatic silence removal",
+      "Smart scene detection",
+      "Professional transitions",
+      "Cloud-based processing"
+    ]
+  },
+  "intents": [
+    {
+      "intent": "greeting",
+      "patterns": [
+        "hi",
+        "hello",
+        "hey",
+        "good morning",
+        "good afternoon",
+        "good evening",
+        "greetings"
+      ],
+      "responses": [
+        "Hello! How can I help you with our podcast editing service today?",
+        "Hi there! What can I assist you with regarding podcast video editing?",
+        "Greetings! I'm here to answer your questions about our automatic podcast editor."
+      ]
+    },
+    {
+      "intent": "features",
+      "patterns": [
+        "what features",
+        "what can it do",
+        "capabilities",
+        "what does it offer",
+        "what services",
+        "features"
+      ],
+      "responses": [
+        "Our podcast editor offers: automatic silence removal, smart scene detection, professional transitions, and cloud-based processing. All editing happens automatically to save you time!"
+      ]
+    },
+    {
+      "intent": "pricing",
+      "patterns": [
+        "price",
+        "cost",
+        "how much",
+        "pricing",
+        "payment",
+        "fees"
+      ],
+      "responses": [
+        "Our pricing is based on video length and processing requirements. Please contact our sales team for detailed pricing information."
+      ]
+    },
+    {
+      "intent": "how_it_works",
+      "patterns": [
+        "how does it work",
+        "how to use",
+        "process",
+        "workflow",
+        "steps"
+      ],
+      "responses": [
+        "Simply upload your podcast video, and our system automatically removes silences, detects scenes, and applies professional transitions. You'll receive the edited video ready to publish!"
+      ]
+    },
+    {
+      "intent": "upload_format",
+      "patterns": [
+        "what format",
+        "file type",
+        "supported formats",
+        "video format",
+        "file format"
+      ],
+      "responses": [
+        "We support common video formats including MP4, MOV, and AVI. The recommended format is MP4 for best compatibility."
+      ]
+    },
+    {
+      "intent": "processing_time",
+      "patterns": [
+        "how long",
+        "processing time",
+        "duration",
+        "how fast",
+        "turnaround time"
+      ],
+      "responses": [
+        "Processing time depends on video length. Typically, a 1-hour podcast takes 10-15 minutes to process. You'll receive email notification when it's ready."
+      ]
+    },
+    {
+      "intent": "support",
+      "patterns": [
+        "help",
+        "support",
+        "contact",
+        "assistance",
+        "issue",
+        "problem"
+      ],
+      "responses": [
+        "For support, please reach out to our team through the contact form on our website or email support@podcasteditor.com"
+      ]
+    },
+    {
+      "intent": "goodbye",
+      "patterns": [
+        "bye",
+        "goodbye",
+        "see you",
+        "thanks",
+        "thank you"
+      ],
+      "responses": [
+        "You're welcome! Feel free to reach out if you have more questions.",
+        "Goodbye! Have a great day!",
+        "Thanks for your interest! Let us know if you need anything else."
+      ]
+    }
+  ]
+}

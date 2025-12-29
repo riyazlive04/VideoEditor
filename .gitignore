@@ -33,6 +33,7 @@ yarn-error.log*
 !package.json
 !package-lock.json
 !tsconfig.json
+!business_info.json
 
 # Temporary files
 /tmp/
